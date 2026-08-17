@@ -1,0 +1,5 @@
+# Per-host last-seen indicator, written at runtime.
+state/
+
+__pycache__/
+*.pyc
