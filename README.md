@@ -38,11 +38,26 @@ For clickable notifications, also install [alerter](https://github.com/vjeantet/
 | `./statuswatch.py test` | fire a test notification; `test <backend>` for just one |
 | `./statuswatch.py install-agent` | run `menubar` at login via launchd |
 | `./statuswatch.py uninstall-agent` | undo that |
+| `./statuswatch.py install-app` | make a double-clickable app in `/Applications` |
+| `./statuswatch.py uninstall-app` | undo that |
 
 Notifications fire only on a *change*, and the last indicator per host is kept in `state/`, so
 restarting doesn't re-announce an outage you already know about.
 
-## Run at login
+## Launching it
+
+For a normal app you can double-click, Spotlight, or keep in the Dock:
+
+```sh
+./statuswatch.py install-app
+```
+
+That builds `/Applications/statuswatch.app` (or `~/Applications` if the former is not writable)
+wrapping `menubar`. It is marked `LSUIElement`, so it lives only in the menu bar — no Dock icon,
+no app switcher entry. Opening it while it is already running is a no-op rather than a second
+identical light.
+
+To start it at login instead, with automatic restart on a crash:
 
 ```sh
 ./statuswatch.py install-agent
@@ -52,6 +67,9 @@ This generates a LaunchAgent with every path resolved at install time, including
 `PATH` — launchd's default finds neither Homebrew nor version-manager shims, and `uv` is often
 one of those. It restarts on a crash but not when you pick *Quit* from the app's own menu. Logs
 land in `~/Library/Logs/statuswatch.log`.
+
+Both generate their paths at install time rather than shipping them, so re-run whichever you use
+if the checkout moves or uv is reinstalled elsewhere.
 
 ## Notification backends
 
